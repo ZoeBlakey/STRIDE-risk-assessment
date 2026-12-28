@@ -1,0 +1,16 @@
+﻿Flow ID,Direction,Data exchanged
+F1,E1 ↔ P1,"Browse, register, log in, checkout and responses"
+F2,P1 ↔ P2,"Authentication request, identity/session result"
+F3,P2 ↔ D1,Customer records and credential verification
+F4,P1 ↔ P3,"Basket, order requests and authorised order results"
+F5,P3 ↔ D2,"Create, retrieve and update orders"
+F6,P3 ↔ P6,Availability checks and stock updates
+F7,P6 ↔ D3,Product/stock records
+F8,P3 ↔ P4,Payment session request and verified payment result
+F9,P4 ↔ E3,"Payment session, authenticated status and reference"
+F10,E1 → E3,"Card details on provider-hosted checkout, outside Cedar"
+F11,E2 ↔ P5,Internal employee authentication and actions
+F12,P5 ↔ D4,Employee identity and permission checks
+F13,P5 ↔ P3,Authorised order-management requests and results
+F14,P5 ↔ P6,Authorised stock-management requests and results
+F15,P1–P6 → D5,"Security and audit events, excluding raw credentials/card data"

@@ -1,0 +1,54 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", fontname="DejaVu Sans", fontsize=18, pad=.2, nodesep=.42, ranksep=.65, compound=true, newrank=true, splines=polyline, labelloc=t, label="CEDAR RETAIL  |  LEVEL 1 DATA FLOW DIAGRAM"];
+  node [shape=box, style="rounded,filled", fillcolor="#E9F1F5", color="#45657B", fontname="DejaVu Sans", fontsize=11, margin="0.12,0.09"];
+  edge [color="#59758A", fontname="DejaVu Sans", fontsize=9, arrowsize=.7];
+  e1 [label="E1 Customer",style=filled,fillcolor="#F0EAFE",color="#7858A0"];
+  e2 [label="E2 Employee\nManaged internal PC",style=filled,fillcolor="#F0EAFE",color="#7858A0"];
+  e3 [label="E3 External\npayment provider\n(TB4 third party)",style=filled,fillcolor="#F0EAFE",color="#7858A0"];
+  subgraph cluster_public {
+    label="TB1 • DMZ / public-facing"; style="rounded,dashed"; color="#7396B0"; fontcolor="#45657B";
+    p1 [label="P1\nWebsite"];
+  }
+  subgraph cluster_backend {
+    label="TB2 • Restricted backend services"; style="rounded,dashed"; color="#27816D"; fontcolor="#176354";
+    p2 [label="P2\nCustomer authentication"];
+    p3 [label="P3\nOrder processing"];
+    p4 [label="P4\nPayment integration"];
+    p6 [label="P6\nStock management"];
+    d1 [label="D1 Customer DB",shape=cylinder,fillcolor="#DCF3E7",color="#27816D"];
+    d2 [label="D2 Order DB",shape=cylinder,fillcolor="#DCF3E7",color="#27816D"];
+    d3 [label="D3 Stock DB",shape=cylinder,fillcolor="#DCF3E7",color="#27816D"];
+    p2 -> d1 [dir=both,label="F3"];
+    p3 -> d2 [dir=both,label="F5"];
+    p3 -> p6 [dir=both,label="F6"];
+    p6 -> d3 [dir=both,label="F7"];
+    p3 -> p4 [dir=both,label="F8"];
+    {rank=same; p2;p3}
+    {rank=same; d1;d2;p6;p4}
+    {rank=same; d3}
+  }
+  subgraph cluster_staff {
+    label="TB3 • Internal staff access";style="rounded,dashed";color="#7396B0";fontcolor="#45657B";
+    p5 [label="P5\nAdministration"];
+    d4 [label="D4 Employee identity",shape=cylinder,fillcolor="#DCF3E7",color="#27816D"];
+    p5 -> d4 [dir=both,label="F12"];
+  }
+  d5 [label="D5 Protected monitoring zone\nSecurity logs / SIEM",shape=cylinder,fillcolor="#FFF0D2",color="#AD7825"];
+  e1 -> p1 [dir=both,label="F1"];
+  p1 -> p2 [dir=both,label="F2"];
+  p1 -> p3 [dir=both,label="F4"];
+  p4 -> e3 [dir=both,label="F9"];
+  e1 -> e3 [label="F10 hosted card entry",style=dotted,constraint=false];
+  e2 -> p5 [dir=both,label="F11"];
+  p5 -> p3 [dir=both,label="F13"];
+  p5 -> p6 [dir=both,label="F14",constraint=false];
+  p1 -> d5 [style=dashed,color="#AD7825",label="F15",constraint=false];
+  p2 -> d5 [style=dashed,color="#AD7825",constraint=false];
+  p3 -> d5 [style=dashed,color="#AD7825",constraint=false];
+  p4 -> d5 [style=dashed,color="#AD7825",constraint=false];
+  p5 -> d5 [style=dashed,color="#AD7825",constraint=false];
+  p6 -> d5 [style=dashed,color="#AD7825",constraint=false];
+  {rank=same; e1;e2}
+  {rank=same; p1;p5}
+  {rank=same; e3;d5;d3}
+}
