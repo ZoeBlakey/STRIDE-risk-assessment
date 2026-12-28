@@ -22,7 +22,6 @@ Cedar Retail's public storefront connects to restricted authentication, order an
 ## Data flow diagram
 
 ![Simplified Level 1 DFD](diagrams/simplified-dfd.png)
-.
 
 The [flow key](diagrams/data-flow-key.csv) maps flows F1–F15 to the information exchanged.
 
