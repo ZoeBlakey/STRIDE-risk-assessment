@@ -22,8 +22,7 @@ Cedar Retail's public storefront connects to restricted authentication, order an
 ## Data flow diagram
 
 ![Simplified Level 1 DFD](diagrams/simplified-dfd.png)
-
-The simplified diagram is designed for a Level 3 cybersecurity audience. The [detailed model](diagrams/level1-dfd.png) is retained as an optional technical reference.
+.
 
 The [flow key](diagrams/data-flow-key.csv) maps flows F1–F15 to the information exchanged.
 
